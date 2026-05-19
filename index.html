@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AtomQuest — Goal Setting & Tracking Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- LOGIN SCREEN -->
+<div id="loginScreen" class="screen active">
+  <div class="login-bg">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+    <div class="grid-overlay"></div>
+  </div>
+  <div class="login-card">
+    <div class="login-logo">
+      <div class="logo-icon">⚛</div>
+      <div>
+        <div class="logo-title">AtomQuest</div>
+        <div class="logo-sub">Goal Setting & Tracking Portal</div>
+      </div>
+    </div>
+    <div class="login-tagline">Align. Track. Achieve.</div>
+    <div class="role-selector">
+      <div class="role-btn active" data-role="employee" onclick="selectRole('employee')">
+        <div class="role-icon">👤</div>
+        <div class="role-label">Employee</div>
+      </div>
+      <div class="role-btn" data-role="manager" onclick="selectRole('manager')">
+        <div class="role-icon">👔</div>
+        <div class="role-label">Manager</div>
+      </div>
+      <div class="role-btn" data-role="admin" onclick="selectRole('admin')">
+        <div class="role-icon">🛡</div>
+        <div class="role-label">Admin / HR</div>
+      </div>
+    </div>
+    <div class="login-form">
+      <div class="input-group">
+        <label>Email Address</label>
+        <input type="email" id="loginEmail" placeholder="you@company.com" />
+      </div>
+      <div class="input-group">
+        <label>Password</label>
+        <input type="password" id="loginPassword" placeholder="••••••••" />
+      </div>
+      <div class="demo-hint" id="demoHint">Demo: employee@company.com / pass123</div>
+      <button class="btn-login" onclick="doLogin()">Sign In →</button>
+    </div>
+    <div class="quick-access">
+      <span>Quick Demo Access:</span>
+      <button onclick="quickLogin('employee')">Employee</button>
+      <button onclick="quickLogin('manager')">Manager</button>
+      <button onclick="quickLogin('admin')">Admin</button>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="appScreen" class="screen">
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <span class="logo-atom">⚛</span>
+        <span>AtomQuest</span>
+      </div>
+      <button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+    </div>
+    <div class="sidebar-user" id="sidebarUser"></div>
+    <nav class="sidebar-nav" id="sidebarNav"></nav>
+    <div class="sidebar-footer">
+      <button class="btn-logout" onclick="doLogout()">← Sign Out</button>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content" id="mainContent">
+    <div class="top-bar">
+      <div class="page-title" id="pageTitle">Dashboard</div>
+      <div class="top-bar-actions">
+        <div class="cycle-badge" id="cycleBadge">Q1 Check-in Active</div>
+        <div class="user-avatar" id="userAvatar"></div>
+      </div>
+    </div>
+    <div class="content-area" id="contentArea"></div>
+  </main>
+</div>
+
+<!-- MODAL -->
+<div id="modal" class="modal-overlay" onclick="closeModal(event)">
+  <div class="modal-box" id="modalBox">
+    <button class="modal-close" onclick="closeModalDirect()">✕</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast" class="toast"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
